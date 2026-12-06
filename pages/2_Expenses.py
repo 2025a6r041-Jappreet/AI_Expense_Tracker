@@ -1,8 +1,11 @@
 
 import streamlit as st
 from datetime import date
+
+from src.ml.predictor import predict_category
+
 from src.services.expense_service import (
-    add_expense,
+    add_expense_with_prediction,
     get_expenses,
     update_expense,
     delete_expense
@@ -39,19 +42,6 @@ with st.form("add_expense_form"):
         step=10.0
     )
 
-    category = st.selectbox(
-        "Category",
-        [
-            "Food",
-            "Shopping",
-            "Travel",
-            "Entertainment",
-            "Bills",
-            "Education",
-            "Other"
-        ]
-    )
-
     expense_date = st.date_input(
         "Expense Date",
         value=date.today()
@@ -85,23 +75,23 @@ if submit:
 
     else:
         try:
-            add_expense(
+            response, category = add_expense_with_prediction(
                 client=client,
                 user_id=user.id,
                 description=description.strip(),
                 amount=amount,
-                category=category,
                 expense_date=expense_date,
                 payment_method=payment_method,
                 notes=notes.strip() or None
             )
 
-            st.success("Expense saved successfully! 🌿")
+            st.success(
+                f"Expense saved successfully! "
+                f"AI Predicted Category: {category}"
+            )
 
         except Exception as e:
             st.error(f"Unable to save expense: {e}")
-
-
 
 from src.services.expense_service import get_expenses
 
@@ -192,11 +182,10 @@ try:
 
         st.divider()
 
-        for expense in filtered_expenses:
-            if expenses:
-                st.write(f"Total Records: {len(expenses)}")
+        if filtered_expenses:
+            st.write(f"Total Records: {len(filtered_expenses)}")
 
-        for expense in expenses:
+        for expense in filtered_expenses:
             with st.container(border=True):
 
                 col1, col2 = st.columns([3, 1])

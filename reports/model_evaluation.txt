@@ -1,0 +1,19 @@
+AI EXPENSE TRACKER - MODEL EVALUATION
+
+Accuracy: 90.00%
+Precision: 92.40%
+Recall: 90.00%
+F1 Score: 90.27%
+
+               precision    recall  f1-score   support
+
+        Bills       1.00      0.86      0.92         7
+Entertainment       1.00      0.83      0.91         6
+         Food       1.00      0.83      0.91         6
+       Health       0.86      1.00      0.92         6
+     Shopping       0.73      1.00      0.84         8
+       Travel       1.00      0.86      0.92         7
+
+     accuracy                           0.90        40
+    macro avg       0.93      0.90      0.90        40
+ weighted avg       0.92      0.90      0.90        40

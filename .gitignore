@@ -49,3 +49,6 @@ Thumbs.db
 
 # Temporary VS Code files
 **/tempCodeRunnerFile.py
+# Backup model files
+/models/*backup*.pkl
+/models/expense_model_backup.pkl

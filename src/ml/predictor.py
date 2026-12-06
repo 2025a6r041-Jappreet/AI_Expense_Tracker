@@ -5,7 +5,7 @@ import os
 
 
 # Load the trained ML model
-MODEL_PATH = "models/expense_model.pkl"
+MODEL_PATH = "models/expense_model_tuned.pkl"
 
 model = joblib.load(MODEL_PATH)
 

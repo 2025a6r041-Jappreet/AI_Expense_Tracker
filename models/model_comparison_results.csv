@@ -1,0 +1,4 @@
+Model,Accuracy,Macro Precision,Macro Recall,Macro F1,Weighted F1
+Linear SVM,74.17,0.7727,0.745,0.7414,0.7374
+Logistic Regression,70.15,0.7984,0.6971,0.7111,0.7066
+Multinomial Naive Bayes,64.22,0.6925,0.6496,0.6404,0.6346
