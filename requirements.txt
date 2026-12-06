@@ -1,0 +1,9 @@
+streamlit
+pandas
+scikit-learn
+plotly
+supabase
+python-dotenv
+pytesseract
+Pillow
+pdf2image

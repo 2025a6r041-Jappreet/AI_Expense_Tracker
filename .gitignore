@@ -1,0 +1,51 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+
+# Training datasets - keep local
+/data/
+
+# Local Tesseract and Windows binaries
+/*.exe
+/*.dll
+/*.html
+/tessdata/
+
+# Development and testing scripts
+/check_category_variety.py
+/check_synthetic_data.py
+/fix_public_blinkit_labels.py
+/inspect_dataset.py
+/prepare_public_dataset.py
+/test_preprocessing.py
+/test_unseen_merchants.py
+
+# Generated model evaluation files
+/combined_confusion_matrix.png
+/combined_model_errors.csv
+
+# Temporary VS Code files
+**/tempCodeRunnerFile.py
